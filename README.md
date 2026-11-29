@@ -90,6 +90,28 @@ cse4104-7f-t05-ai-symptom-checker/
 ## Branches
 
 `main` (stable), `development` (integration), `frontend`, `backend`, `ai-integration`
+## UI/UX Design (Week 05)
+
+Screens, user flow and design system are in the `design/` folder. Full document: `documentation/CSE4104-7F-T05_UIDesign.pdf`.
+
+| File | Content |
+|---|---|
+| design/00_design_system.png | Colors, typography, components |
+| design/01 to 12_*.png | Wireframes: landing, register, login, dashboard, chat, emergency alert, result, history, profile, admin overview, admin users, admin content and rules |
+| design/13_mobile.png, 15_responsive.png | Mobile screens and breakpoints |
+| design/14_states.png | Loading, error, empty, validation states |
+| design/16_user_flow.png | User flow |
+
+
+## Development roadmap
+See `documentation/CSE4104-7F-T05_DevelopmentPlan.pdf` (Weeks 6 to 14, owners and dates).
+
+## Project setup (add real commands as the code is created)
+1. `git clone` the repository
+2. Copy `.env.example` to `.env` and fill in `AI_API_KEY`, `FALLBACK_AI_API_KEY`, `DATABASE_URL`, `JWT_SECRET`
+3. `cd backend && npm install && npm run dev`
+4. `cd frontend && npm install && npm run dev`
+
 
 ## Installation
 
