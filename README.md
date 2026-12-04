@@ -103,14 +103,38 @@ Screens, user flow and design system are in the `design/` folder. Full document:
 | design/16_user_flow.png | User flow |
 
 
-## Development roadmap
-See `documentation/CSE4104-7F-T05_DevelopmentPlan.pdf` (Weeks 6 to 14, owners and dates).
+## Run the backend locally
 
-## Project setup (add real commands as the code is created)
-1. `git clone` the repository
-2. Copy `.env.example` to `.env` and fill in `AI_API_KEY`, `FALLBACK_AI_API_KEY`, `DATABASE_URL`, `JWT_SECRET`
-3. `cd backend && npm install && npm run dev`
-4. `cd frontend && npm install && npm run dev`
+Requirements: Node.js 18+ and PostgreSQL 13+ (or a free Supabase project).
+
+```bash
+git clone https://github.com/arnobpaul11/cse4104-7f-t05-ai-symptom-checker.git
+cd cse4104-7f-t05-ai-symptom-checker/backend
+
+npm install
+cp .env.example .env        # then edit DATABASE_URL, JWT_SECRET, ADMIN_PASSWORD
+
+npm run db:migrate          # creates the 9 tables
+npm run db:seed             # disclaimer text, red-flag rules, admin account
+npm run dev                 # http://localhost:5000/health
+npm test                    # 66 automated tests (needs the database from .env)
+```
+
+Local PostgreSQL quick start: `CREATE USER symptom WITH PASSWORD 'symptom_pw'; CREATE DATABASE symptom_checker OWNER symptom;`
+Supabase: copy the connection string from *Project Settings > Database*, put it in `DATABASE_URL` and set `DATABASE_SSL=true`.
+Generate a secret: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+
+### Test with Postman
+Import `postman/CSE4104-7F-T05_Week06.postman_collection.json`, check the `baseUrl`, `adminEmail` and `adminPassword` collection variables, then run the collection. Folders run in order and the login request saves the JWT automatically.
+
+## API and database documentation
+- [API list](documentation/API_LIST.md)
+- [Database structure](documentation/DATABASE_STRUCTURE.md)
+- Full design: Week 04 System Design document
+
+## Branches
+`main` (stable), `development` (integration), `frontend`, `backend`, `ai-integration`
+
 
 
 ## Installation
